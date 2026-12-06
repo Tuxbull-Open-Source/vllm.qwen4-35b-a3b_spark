@@ -1,0 +1,18 @@
+[Unit]
+Description=Qwen4 FP8 on DGX Spark
+Requires=docker.service qwen4native.slice
+After=docker.service qwen4native.slice
+StartLimitIntervalSec=600
+StartLimitBurst=3
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/qwen4-spark.conf
+ExecStart=/bin/bash /usr/local/libexec/qwen4-spark/run.sh
+ExecStop=/usr/bin/docker stop -t 45 qwen4-spark
+TimeoutStopSec=75
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

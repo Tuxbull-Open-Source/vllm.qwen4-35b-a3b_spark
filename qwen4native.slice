@@ -1,0 +1,7 @@
+[Unit]
+Description=Qwen4 worker containers only
+
+[Slice]
+MemoryHigh=36000000000
+MemoryMax=82000000000
+MemorySwapMax=0
